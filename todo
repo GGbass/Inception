@@ -1,0 +1,33 @@
+Empieza por dividir el proyecto en pasos pequeños: 
+primero monta y prueba localmente un docker-compose mínimo (NGINX ↔ PHP‑FPM ↔ MariaDB), 
+luego añade TLS, volúmenes y Makefile; trabaja desde casa y solo sube a la VM del campus cuando todo funcione localmente.
+
+Paso 1 — Entorno local: crea una carpeta srcs/ con subcarpetas nginx/, wordpress/, mariadb/,
+requirements/ y un .env; monta un docker-compose.yml que levante tres servicios y una red dedicada.
+
+Paso 2 — Itera por servicio: primero haz que MariaDB funcione (volumen para datos),
+luego WordPress+php-fpm (sin nginx), y por último NGINX como reverse proxy con TLS en puerto 443.
+Usa variables de entorno y secretos, no pongas contraseñas en Dockerfiles ni en git.
+
+
+----- Estructura mínima recomendada (ejemplo) ------
+Makefile: targets all, build, up, down, clean.
+
+srcs/.env: DOMAIN_NAME=tu_login.42.fr, MYSQL_USER=..., MYSQL_PASSWORD=... (usa secrets para lo sensible).
+
+Carpetas: srcs/nginx/{Dockerfile,conf}, srcs/wordpress/{Dockerfile,php-fpm.conf}, srcs/mariadb/{Dockerfile,my.cnf}.
+Importante: cada imagen debe construirse desde tu Dockerfile (no usar image: wordpress:latest) y el nombre de la imagen debe coincidir con el servicio.
+
+----Comandos y flujo de trabajo sugerido ----------
+Construir: docker compose build
+
+Levantar: docker compose up -d
+
+Logs: docker compose logs -f <service>
+
+Inspección: docker compose ps, docker inspect <container>  
+Empieza con docker compose up en tu máquina local y corrige errores antes de intentar en la VM del campus.
+
+
+-----TLS y NGINX-----
+Configura solo TLSv1.2/1.3 en NGINX y expón únicamente 443 al host; NGINX debe ser la única entrada pública. Genera certificados (Let’s Encrypt en la VM del campus o certificados auto‑firmados para pruebas locales) y monta los certificados en un volumen seguro. Evita network: host, links o --link.
