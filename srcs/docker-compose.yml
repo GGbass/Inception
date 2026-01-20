@@ -1,6 +1,15 @@
 version "3.9"
 
 services:
-  nginx:
-    container_name: nginx
-    build: ./requirements/nginx
+	nginx:
+		container_name: nginx
+		build: ./requirements/nginx
+		ports:
+			"443:443"
+		networks:
+			inception
+
+
+		#depends_on: when we will have more services
+		#	- wordpress
+
