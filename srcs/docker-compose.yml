@@ -1,15 +1,18 @@
-version "3.9"
-
 services:
 	nginx:
+		build: ./requirements/nginx/.
 		container_name: nginx
-		build: ./requirements/nginx
+		restart: on-failure
 		ports:
-			"443:443"
-		networks:
-			inception
+			- "80:80"
+		##networks:
+			##- inception
 
+##networks:
+  ##inception:
+    ##driver: bridge
 
-		#depends_on: when we will have more services
 		#	- wordpress
-
+		#	- maria_db
+		#	- phpmyadmin
+		#	- depends on is missing

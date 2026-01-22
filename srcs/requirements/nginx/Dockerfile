@@ -3,9 +3,9 @@ FROM alpine:3.19
 
 #instalation
 
-RUN apk update
+RUN apk update && apk add nginx openssl --no-cache
 #-y to avoid prompt during the installation
-RUN apk add nginx openssl --no-cache
+
 
 EXPOSE	443
 
@@ -22,4 +22,3 @@ CMD	["nginx", "-g", "daemon off;"]
 ## install init  to handle signals cleanly and avoid orphaned processes ??
 #RUN apk add --no-cache tini
 #ENTRYPOINT ["/sbin/tini", "--"]
-
