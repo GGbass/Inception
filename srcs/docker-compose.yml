@@ -1,12 +1,10 @@
 services:
-	nginx:
-		build: ./requirements/nginx/.
-		container_name: nginx
-		restart: on-failure
-		ports:
-			- "80:80"
-		##networks:
-			##- inception
+    nginx:
+     build: ./requirements/nginx/.
+     container_name: nginx
+     restart: on-failure
+     ports:
+         - "80:80"
 
 ##networks:
   ##inception:
