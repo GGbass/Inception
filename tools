@@ -22,3 +22,7 @@
 
 - docker image rm -f "image name/id", //delete the image, if the image is running you need to kill it first.
 - docker image kill "name", //stop a running image,
+
+- docker rmi $(docker images -q) // delete all images
+
+- docker rm $(docker ps -a -q) // delete all containers
