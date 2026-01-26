@@ -33,6 +33,6 @@ status: imgs conts
 git:
 	git add .
 	git commit -m "update"
-	git push origin main
+	git push
 
 .PHONY: all down
