@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gonzalo – Resume</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 2rem;
+      background: #f5f5f5;
+      color: #222;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    header {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .subtitle {
+      color: #666;
+      margin-top: 0.25rem;
+    }
+    .contact {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+    .contact span {
+      margin-right: 1rem;
+    }
+    h2 {
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #333;
+    }
+    .section {
+      margin-bottom: 1rem;
+    }
+    .item {
+      margin-bottom: 0.75rem;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .item-title {
+      font-weight: 600;
+    }
+    .item-meta {
+      font-size: 0.9rem;
+      color: #777;
+    }
+    ul {
+      margin: 0.35rem 0 0.5rem 1.2rem;
+      padding: 0;
+      font-size: 0.95rem;
+    }
+    .tags {
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-right: 0.25rem;
+      margin-top: 0.15rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gonzalo Garcia</h1>
+      <div class="subtitle">DevOps & System Administration</div>
+      <div class="contact">
+        <span>Madrid, Spain</span>
+        <span>Email: gonzalo@example.com</span>
+        <span>GitHub: github.com/gonzalo</span>
+        <span>LinkedIn: linkedin.com/in/gonzalo</span>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Profile</h2>
+      <p>
+        DevOps‑oriented engineer with a focus on Docker, WSL, and Linux system administration.
+        Experienced in building reproducible environments, troubleshooting complex container setups,
+        and designing clean, maintainable workflows for development and deployment.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Experience</h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">DevOps Engineer</div>
+          <div class="item-meta">Company Name · 2023 – Present</div>
+        </div>
+        <div class="item-meta">Madrid, Spain</div>
+        <ul>
+          <li>Designed and maintained Docker‑based environments for multi‑service applications.</li>
+          <li>Implemented CI/CD pipelines to automate build, test, and deployment workflows.</li>
+          <li>Optimized container networking, volumes, and security for production workloads.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Docker</span>
+          <span class="tag">WSL</span>
+          <span class="tag">Linux</span>
+          <span class="tag">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">System Administrator</div>
+          <div class="item-meta">Another Company · 2020 – 2023</div>
+        </div>
+        <div class="item-meta">Remote</div>
+        <ul>
+          <li>Managed Linux servers, user permissions, and secure access policies.</li>
+          <li>Automated routine maintenance tasks using shell scripts and configuration management.</li>
+          <li>Monitored system performance and resolved incidents with minimal downtime.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Bash</span>
+          <span class="tag">Monitoring</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Projects</h2>
+
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">Inception – Docker Infrastructure</div>
+          <div class="item-meta">2025</div>
+        </div>
+        <ul>
+          <li>Built a multi‑container stack with NGINX, WordPress (php‑fpm), and MariaDB using Docker Compose.</li>
+          <li>Implemented TLS, custom networking, and persistent volumes for database and application data.</li>
+          <li>Documented system behavior, developer workflows, and user instructions in Markdown.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Docker Compose</span>
+          <span class="tag">NGINX</span>
+          <span class="tag">WordPress</span>
+          <span class="tag">MariaDB</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Skills</h2>
+      <div class="tags">
+        <span class="tag">Docker</span>
+        <span class="tag">Docker Compose</span>
+        <span class="tag">Linux</span>
+        <span class="tag">WSL</span>
+        <span class="tag">NGINX</span>
+        <span class="tag">MariaDB</span>
+        <span class="tag">Git</span>
+        <span class="tag">Bash</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-header">
+          <div class="item-title">42 School – System & Software Engineering</div>
+          <div class="item-meta">Year – Year</div>
+        </div>
+        <ul>
+          <li>Projects focused on C, system programming, networking, and DevOps practices.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
