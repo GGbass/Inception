@@ -19,6 +19,10 @@ RUN apk update && apk add --no-cache \
 
 RUN apk add --no-cache tini
 
+#RUN echo "memory_limit = 256M" >> /etc/php82/php.ini
+
+COPY ./www.conf /etc/php82/php-fpm.d/www.conf
+
 EXPOSE 9000
 
 ENTRYPOINT ["/sbin/tini", "--"]

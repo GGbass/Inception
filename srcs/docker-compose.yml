@@ -6,14 +6,19 @@ services:
      ports:
          - "80:80"
          - "443:443"
-     #volumes:
-        #- wordpress_data:/var/www/html
-     #depends_on:
-        #- wordpress
+     volumes:
+        - wordpress_data:/var/www/html:ro
+     depends_on:
+        - wordpress
     wordpress:
       build: ./requirements/wordpress/.
       container_name: wp-php
       restart: on-failure
+      volumes:
+        - wordpress_data:/var/www/html
+
+volumes:
+  wordpress_data:
 
 ##networks:
   ##inception:
