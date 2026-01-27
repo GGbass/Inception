@@ -10,7 +10,6 @@ RUN mkdir -p /var/www/static
 COPY web/index.html /var/www/static/index.html
 COPY config/default.conf /etc/nginx/http.d/.
 
-
 EXPOSE 80 443
 
 #exe NGINX in the first plane PID 1
