@@ -19,9 +19,7 @@ RUN apk update && apk add --no-cache \
 
 RUN apk add --no-cache tini
 
-
 EXPOSE 9000
-
 
 ENTRYPOINT ["/sbin/tini", "--"]
 
