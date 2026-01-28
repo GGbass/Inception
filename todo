@@ -31,3 +31,17 @@ Empieza con docker compose up en tu máquina local y corrige errores antes de in
 
 -----TLS y NGINX-----
 Configura solo TLSv1.2/1.3 en NGINX y expón únicamente 443 al host; NGINX debe ser la única entrada pública. Genera certificados (Let’s Encrypt en la VM del campus o certificados auto‑firmados para pruebas locales) y monta los certificados en un volumen seguro. Evita network: host, links o --link.
+
+
+
+
+
+
+
+ 1.- <!-- block localhost -->
+
+ 2.- <!-- do scritps to install wordpress-->
+ 
+ 3.- <!-- do scritps to install the ssl in nginx dockerfile-->
+
+ 4.- <!-- install Mariadb-->
