@@ -25,6 +25,6 @@ COPY ./www.conf /etc/php82/php-fpm.d/www.conf
 
 EXPOSE 9000
 
-ENTRYPOINT ["/sbin/tini", "--"]
+#ENTRYPOINT ["/sbin/tini", "--"]
 
 CMD ["php-fpm82", "-F"]

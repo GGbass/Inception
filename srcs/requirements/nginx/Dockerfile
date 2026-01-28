@@ -5,15 +5,20 @@ FROM alpine:3.19
 
 RUN apk update && apk add --no-cache nginx openssl
 
-RUN mkdir -p /var/www/static
+RUN mkdir -p /var/www/static /etc/nginx/ssl
+
+# Generate self-signed SSL certificate
+RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+    -keyout /etc/nginx/ssl/private.key \
+    -out /etc/nginx/ssl/certificate.crt \
+    -subj "/C=FR/ST=IDF/L=Paris/O=42/CN=gongarci.42.fr"
 
 COPY ./web/index.html /var/www/html/index.html
 COPY ./config/default.conf /etc/nginx/http.d/.
 COPY ./web/index.php /var/www/html/index.php
 
-EXPOSE 443
+EXPOSE 80 443
 #test purpose
-EXPOSE 80 
 
 #exe NGINX in the first plane PID 1
 #daemon off to keep in foreground means not to fork a child process and leave the parent
