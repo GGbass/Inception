@@ -3,21 +3,21 @@ FROM alpine:3.19
 
 #instalation
 
-RUN apk update && apk add --no-cache nginx openssl
+RUN apk update && apk add --no-cache nginx openssl bash
 
 RUN mkdir -p /var/www/static /etc/nginx/ssl
 
 # Generate self-signed SSL certificate
 RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-    -keyout /etc/nginx/ssl/private.key \
-    -out /etc/nginx/ssl/certificate.crt \
+    -keyout /etc/nginx/ssl/gongarci.key \
+    -out /etc/nginx/ssl/gongarci.crt \
     -subj "/C=FR/ST=IDF/L=Paris/O=42/CN=gongarci.42.fr"
 
-COPY ./web/index.html /var/www/html/index.html
 COPY ./config/default.conf /etc/nginx/http.d/.
+COPY ./web/index.html /var/www/html/index.html
 COPY ./web/index.php /var/www/html/index.php
 
-EXPOSE 80 443
+EXPOSE 443
 #test purpose
 
 #exe NGINX in the first plane PID 1

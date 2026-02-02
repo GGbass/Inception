@@ -6,7 +6,7 @@
 #    By: gongarci <gongarci@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 01:45:34 by gongarci          #+#    #+#              #
-#    Updated: 2026/01/30 01:51:36 by gongarci         ###   ########.fr        #
+#    Updated: 2026/02/02 01:22:39 by gongarci         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,4 +39,5 @@ git:
 	else \
 		echo "No changes to commit." ; \
 	fi'
+
 .PHONY: all down git

@@ -10,21 +10,20 @@ services:
         - wordpress_data:/var/www/html:ro
      depends_on:
         - wordpress
+     networks:
+        - inception
     wordpress:
       build: ./requirements/wordpress/.
       container_name: wp-php
       restart: on-failure
       volumes:
         - wordpress_data:/var/www/html
+      networks:
+        - inception
 
 volumes:
   wordpress_data:
 
-##networks:
-  ##inception:
-    ##driver: bridge
-
-#	- wordpress
-#	- maria_db
-#	- phpmyadmin
-#	- depends on is missing
+networks:
+  inception:
+    driver: bridge
