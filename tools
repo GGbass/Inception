@@ -33,4 +33,11 @@ curl -k -v https://127.0.0.1
 
 - docker rmi $(docker images -q) // delete all images
 
-- docker rm $(docker ps -a -q) // delete all containers
+- docker rm $(docker ps -a -q) // delete all 
+
+
+# Detener todos los contenedores en ejecución
+docker stop $(docker ps -q)
+
+# Eliminar todos los contenedores parados
+docker container prune

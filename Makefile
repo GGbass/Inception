@@ -11,10 +11,10 @@
 # **************************************************************************** #
 
 all:
-	docker-compose -f srcs/docker-compose.yml build --no-cache
-	docker-compose -f srcs/docker-compose.yml up -d
+	docker compose -f srcs/docker-compose.yml build --no-cache
+	docker compose -f srcs/docker-compose.yml up -d
 down:
-	docker-compose -f srcs/docker-compose.yml down
+	docker compose -f srcs/docker-compose.yml down
 
 clean: down
 	docker rmi $$(docker images -q)
@@ -40,4 +40,4 @@ git:
 		echo "No changes to commit." ; \
 	fi'
 
-.PHONY: all down git
+.PHONY: all down git clean

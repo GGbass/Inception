@@ -1,3 +1,4 @@
+
 services:
     nginx:
      build: ./requirements/nginx/.
@@ -20,8 +21,17 @@ services:
         - wordpress_data:/var/www/html
       networks:
         - inception
+    mariadb:
+      build: ./requirements/mariadb/.
+      container_name: mariadb
+      restart: on-failure
+      volumes:
+        - mariadb_data:/var/lib/mysql
+      networks:
+        - inception
 
 volumes:
+  mariadb_data:
   wordpress_data:
 
 networks:

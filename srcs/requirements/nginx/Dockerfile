@@ -18,7 +18,6 @@ COPY ./web/index.html /var/www/html/index.html
 COPY ./web/index.php /var/www/html/index.php
 
 EXPOSE 443
-#test purpose
 
 #exe NGINX in the first plane PID 1
 #daemon off to keep in foreground means not to fork a child process and leave the parent
