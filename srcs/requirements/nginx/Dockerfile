@@ -7,11 +7,15 @@ RUN apk update && apk add --no-cache nginx openssl bash
 
 RUN mkdir -p /var/www/static /etc/nginx/ssl
 
+COPY ./utils/make-ssl.sh /tmp/make-ssl.sh
+
+RUN chmod +x /tmp/make-ssl.sh && /tmp/make-ssl.sh && rm /tmp/make-ssl.sh
+
 # Generate self-signed SSL certificate
-RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
-    -keyout /etc/nginx/ssl/gongarci.key \
-    -out /etc/nginx/ssl/gongarci.crt \
-    -subj "/C=FR/ST=IDF/L=Paris/O=42/CN=gongarci.42.fr"
+# RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+#     -keyout /etc/nginx/ssl/gongarci.key \
+#     -out /etc/nginx/ssl/gongarci.crt \
+#     -subj "/C=FR/ST=IDF/L=Paris/O=42/CN=gongarci.42.fr"
 
 COPY ./config/default.conf /etc/nginx/http.d/.
 COPY ./web/index.html /var/www/html/index.html
