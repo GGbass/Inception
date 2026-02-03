@@ -6,7 +6,7 @@
 #    By: gongarci <gongarci@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 01:45:34 by gongarci          #+#    #+#              #
-#    Updated: 2026/02/03 01:47:53 by gongarci         ###   ########.fr        #
+#    Updated: 2026/02/03 12:57:00 by gongarci         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -17,8 +17,8 @@ down:
 	docker-compose -f srcs/docker-compose.yml down
 
 clean: down
-	docker rmi $$(docker images -q)
-	docker rm $$(docker ps -a -q)
+	docker rmi -f $$(docker images -q)
+	docker rm -f $$(docker ps -a -q)
 
 imgs:
 	@echo "--- Docker Images ---"
@@ -29,6 +29,9 @@ conts:
 	docker ps -a
 
 status: imgs conts
+
+logs:
+	docker-compose -f srcs/docker-compose.yml logs -f
 
 git:
 	@/bin/bash -c 'read -p "Commit message: " msg; \

@@ -17,9 +17,14 @@ RUN apk update && apk add --no-cache \
     curl \
     bash
 
-RUN apk add --no-cache tini
+RUN curl -O https://wordpress.org/latest.tar.gz && \
+    tar -xzf latest.tar.gz && \
+    mv wordpress /var/www/html && \
+    rm latest.tar.gz
 
-#RUN echo "memory_limit = 256M" >> /etc/php82/php.ini
+
+
+RUN apk add --no-cache tini
 
 COPY ./www.conf /etc/php82/php-fpm.d/www.conf
 
