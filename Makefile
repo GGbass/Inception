@@ -11,10 +11,13 @@
 # **************************************************************************** #
 
 all:
-	docker-compose -f srcs/docker-compose.yml build --no-cache
-	docker-compose -f srcs/docker-compose.yml up -d
+	docker compose -f srcs/docker-compose.yml build --no-cache
+	docker compose -f srcs/docker-compose.yml up -d
+
 down:
-	docker-compose -f srcs/docker-compose.yml down
+	docker compose -f srcs/docker-compose.yml down
+
+
 
 clean: down
 	docker rmi -f $$(docker images -q)
@@ -31,7 +34,10 @@ conts:
 status: imgs conts
 
 logs:
-	docker-compose -f srcs/docker-compose.yml logs -f
+	docker compose -f srcs/docker-compose.yml logs
+
+logs-f:
+	docker compose -f srcs/docker-compose.yml logs -f
 
 git:
 	@/bin/bash -c 'read -p "Commit message: " msg; \

@@ -12,6 +12,7 @@ services:
         - wordpress
      networks:
         - inception
+
     wordpress:
       build: ./requirements/wordpress/.
       container_name: wp-php
@@ -20,17 +21,24 @@ services:
         - wordpress_data:/var/www/html
       networks:
         - inception
+
     mariadb:
       build: ./requirements/mariadb/.
       container_name: mariadb
-      restart: on-failure
       volumes:
         - mariadb_data:/var/lib/mysql
+      restart: on-failure
       networks:
         - inception
 
 volumes:
   mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /home/gonzalo/data/mariadb
+      o: bind
+
   wordpress_data:
 
 networks:
