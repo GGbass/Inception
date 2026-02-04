@@ -19,6 +19,7 @@ RUN apk update && apk add --no-cache \
 
 RUN curl -O https://wordpress.org/latest.tar.gz && \
     tar -xzf latest.tar.gz && \
+    mkdir -p /var/www && \
     mv wordpress /var/www/html && \
     rm latest.tar.gz
 
