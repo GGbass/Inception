@@ -28,18 +28,30 @@ services:
       volumes:
         - mariadb_data:/var/lib/mysql
       restart: on-failure
+      ports:
+        - "3306:3306"
       networks:
         - inception
+      environment:
+        - MYSQL_ROOT_PASSWORD=admin
+        - MYSQL_DATABASE=wordpress
+        - MYSQL_USER=wp_user
+        - MYSQL_PASSWORD=wp_pass
 
 volumes:
   mariadb_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/gonzalo/data/mariadb
+      device: /home/gonzo/data/mariadb
       o: bind
 
   wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /home/gonzo/data/wordpress
+      o: bind
 
 networks:
   inception:

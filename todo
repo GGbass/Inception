@@ -44,5 +44,3 @@ Configura solo TLSv1.2/1.3 en NGINX y expón únicamente 443 al host; NGINX debe
  2.- <!-- do scritps to install wordpress-->
  
  3.- <!-- do scritps to install the ssl in nginx dockerfile-->
-
- 4.- <!-- install Mariadb-->

@@ -11,11 +11,11 @@
 
 
 user = mysql
-pid-file = run /mysql/mysqld/mysqld.pid
-socket = run /mysql/mysqld/mysqld.sock
+pid-file = /run/mysqld/mysqld.pid
+socket = /run/mysqld/mysqld.sock
 port = 3306
 bind-address = 0.0.0.0
-datadir = /var/libs/mysql
+datadir = /var/lib/mysql
 
 skip-name-resolve
 

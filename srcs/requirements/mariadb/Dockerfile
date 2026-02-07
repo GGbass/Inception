@@ -6,10 +6,11 @@ RUN mkdir -p /run/mysqld && \
     mkdir -p /var/lib/mysql && \
     chown -R mysql:mysql /var/lib/mysql
 
-
-
+COPY mariadb-server.cnf /etc/my.cnf.d/.
+COPY tools/sql-setup.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/sql-setup.sh
 
 EXPOSE 3306
 
-CMD ["mysqld_safe"]
+CMD ["/usr/local/bin/sql-setup.sh"]
 

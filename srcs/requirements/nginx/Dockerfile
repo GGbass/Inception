@@ -7,7 +7,7 @@ RUN apk update && apk add --no-cache nginx openssl bash
 
 RUN mkdir -p /var/www/static /etc/nginx/ssl
 
-COPY ./utils/make-ssl.sh /tmp/make-ssl.sh
+COPY ./tools/make-ssl.sh /tmp/make-ssl.sh
 
 RUN chmod +x /tmp/make-ssl.sh && /tmp/make-ssl.sh && rm /tmp/make-ssl.sh
 

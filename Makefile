@@ -6,17 +6,16 @@
 #    By: gongarci <gongarci@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 01:45:34 by gongarci          #+#    #+#              #
-#    Updated: 2026/02/03 12:57:00 by gongarci         ###   ########.fr        #
+#    Updated: 2026/02/05 11:38:09 by gongarci         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 all:
-	docker compose -f srcs/docker-compose.yml build --no-cache
-	docker compose -f srcs/docker-compose.yml up -d
+	docker-compose -f srcs/docker-compose.yml build --no-cache
+	docker-compose -f srcs/docker-compose.yml up -d
 
 down:
-	docker compose -f srcs/docker-compose.yml down
-
+	docker-compose -f srcs/docker-compose.yml down
 
 
 clean: down
@@ -26,6 +25,14 @@ clean: down
 imgs:
 	@echo "--- Docker Images ---"
 	docker images
+
+rmvols:
+	@echo "--- Removing Docker Volumes ---"
+	docker volume rm $$(docker volume ls -q)
+
+vols:
+	@echo "--- Docker Volumes ---"
+	docker volume ls
 
 conts:
 	@echo "--- Docker Containers ---"
