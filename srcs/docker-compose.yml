@@ -21,6 +21,10 @@ services:
         - wordpress_data:/var/www/html
       networks:
         - inception
+      depends_on:
+        - mariadb
+      env_file:
+        - .env
 
     mariadb:
       build: ./requirements/mariadb/.
@@ -32,25 +36,22 @@ services:
         - "3306:3306"
       networks:
         - inception
-      environment:
-        - MYSQL_ROOT_PASSWORD=admin
-        - MYSQL_DATABASE=wordpress
-        - MYSQL_USER=wp_user
-        - MYSQL_PASSWORD=wp_pass
+      env_file:
+        - .env
 
 volumes:
   mariadb_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/gonzo/data/mariadb
+      device: /home/gongarci/data/mariadb
       o: bind
 
   wordpress_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/gonzo/data/wordpress
+      device: /home/gongarci/data/wordpress
       o: bind
 
 networks:

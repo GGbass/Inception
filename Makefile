@@ -6,7 +6,7 @@
 #    By: gongarci <gongarci@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 01:45:34 by gongarci          #+#    #+#              #
-#    Updated: 2026/02/05 11:38:09 by gongarci         ###   ########.fr        #
+#    Updated: 2026/02/11 18:32:39 by gongarci         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,11 +40,13 @@ conts:
 
 status: imgs conts
 
-logs:
-	docker compose -f srcs/docker-compose.yml logs
+re: down all
 
-logs-f:
-	docker compose -f srcs/docker-compose.yml logs -f
+logs:
+	docker-compose -f srcs/docker-compose.yml logs
+
+logs-f: #-f option to follow logs in real time
+	docker-compose -f srcs/docker-compose.yml logs -f
 
 git:
 	@/bin/bash -c 'read -p "Commit message: " msg; \
@@ -56,4 +58,4 @@ git:
 		echo "No changes to commit." ; \
 	fi'
 
-.PHONY: all down git clean
+.PHONY: all down git clean re

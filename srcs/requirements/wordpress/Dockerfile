@@ -23,14 +23,24 @@ RUN curl -O https://wordpress.org/latest.tar.gz && \
     mv wordpress /var/www/html && \
     rm latest.tar.gz
 
+# Download WP-CLI to a path outside the volume mount
+RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && \
+    chmod +x wp-cli.phar && \
+    mv wp-cli.phar /usr/local/bin/wp
 
+# Add mysql-client for database connectivity checks
+# RUN apk add --no-cache mariadb-client
 
-RUN apk add --no-cache tini
+# RUN apk add --no-cache tini
 
 COPY ./www.conf /etc/php82/php-fpm.d/www.conf
+COPY ./tools/wp-installer.sh /tools/wp-installer.sh
+RUN chmod +x /tools/wp-installer.sh
 
 EXPOSE 9000
 
 #ENTRYPOINT ["/sbin/tini", "--"]
 
-CMD ["php-fpm82", "-F"]
+# CMD ["php-fpm82", "-F"]
+
+CMD ["/tools/wp-installer.sh"]

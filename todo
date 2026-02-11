@@ -44,3 +44,13 @@ Configura solo TLSv1.2/1.3 en NGINX y expón únicamente 443 al host; NGINX debe
  2.- <!-- do scritps to install wordpress-->
  
  3.- <!-- do scritps to install the ssl in nginx dockerfile-->
+
+ 4- Ensure MariaDB is initialized correctly and persists data   # still not checked
+
+ 5.- <!-- do scritps to create the two required DB users (one admin with a non‑admin username) -->
+
+6.- Make WordPress wait for a healthy DB and connect using secrets
+
+7.- Verify network, volumes, permissions, and healthchecks
+
+8.- Test end‑to‑end: WordPress → MariaDB → NGINX (443 TLS)
