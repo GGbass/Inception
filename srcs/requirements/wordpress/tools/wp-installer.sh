@@ -33,7 +33,7 @@ DB_USER="${WORDPRESS_DB_USER:-wp_user}"
 DB_HOST_ONLY="${WORDPRESS_DB_HOST%%:*:-mariadb}"
 DB_HOST="${WORDPRESS_DB_HOST:-mariadb:3306}"
 
-WP_DB_PASSWORD="$(read_secret /run/secrets/wp_db_password "${WP_DB_PASSWORD:-}")"
+WP_DB_PASSWORD="$(read_secret /run/secrets/wp_db_password "${WP_DB_PASSWORD:-${MYSQL_PASSWORD:-}}")"
 ROOT_DB_PASSWORD="$(read_secret /run/secrets/db_root_password "${MYSQL_ROOT_PASSWORD:-}")"
 WP_ADMIN_PASSWORD="$(read_secret /run/secrets/wp_admin_password "${WP_ADMIN_PASSWORD:-}")"
 
@@ -45,11 +45,17 @@ WP_CLI="/usr/local/bin/wp"
 # Wait for DB
 wait_for_db
 
+# Ensure WordPress core files exist before configuring
+if [ ! -f wp-includes/version.php ]; then
+  echo "Downloading WordPress core..."
+  php "$WP_CLI" core download --allow-root
+else
+  echo "WordPress core already present. Skipping download."
+fi
+
 # Create wp-config.php if missing, using secrets and env vars
 if [ ! -f wp-config.php ]; then
-  echo "Downloading and configuring WordPress..."
-  php "$WP_CLI" core download --allow-root
-
+  echo "Generating wp-config.php..."
   php "$WP_CLI" config create \
     --dbname="$DB_NAME" \
     --dbuser="$DB_USER" \
@@ -57,6 +63,14 @@ if [ ! -f wp-config.php ]; then
     --dbhost="$DB_HOST" \
     --skip-check \
     --allow-root
+fi
+
+# Ensure DB credentials inside wp-config.php always match env/secrets
+if [ -f wp-config.php ]; then
+  php "$WP_CLI" config set DB_NAME "$DB_NAME" --type=constant --allow-root
+  php "$WP_CLI" config set DB_USER "$DB_USER" --type=constant --allow-root
+  php "$WP_CLI" config set DB_PASSWORD "$WP_DB_PASSWORD" --type=constant --allow-root
+  php "$WP_CLI" config set DB_HOST "$DB_HOST" --type=constant --allow-root
 fi
 
 # If WordPress not installed, install it (use a non-admin DB username for the WP admin account)

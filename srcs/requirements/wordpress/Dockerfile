@@ -4,6 +4,8 @@ RUN apk update && apk add --no-cache \
     php82 \
     php82-fpm \
     php82-mysqli \
+    php82-phar \
+    php82-tokenizer \
     php82-curl \
     php82-mbstring \
     php82-xml \
@@ -16,6 +18,8 @@ RUN apk update && apk add --no-cache \
     php82-pdo \
     curl \
     bash
+
+RUN apk add --no-cache mariadb-client
 
 RUN curl -O https://wordpress.org/latest.tar.gz && \
     tar -xzf latest.tar.gz && \

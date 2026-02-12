@@ -6,17 +6,20 @@
 #    By: gongarci <gongarci@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 01:45:34 by gongarci          #+#    #+#              #
-#    Updated: 2026/02/11 18:32:39 by gongarci         ###   ########.fr        #
+#    Updated: 2026/02/12 18:49:58 by gongarci         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-all:
+all: build up
+
+build: 
 	docker-compose -f srcs/docker-compose.yml build --no-cache
+
+up:
 	docker-compose -f srcs/docker-compose.yml up -d
 
 down:
 	docker-compose -f srcs/docker-compose.yml down
-
 
 clean: down
 	docker rmi -f $$(docker images -q)
