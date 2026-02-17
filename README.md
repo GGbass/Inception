@@ -11,48 +11,46 @@
 Inception is a project that focuses on containerization and orchestration using Docker and Kubernetes. The goal of this project is to create a multi-tier web application that can be deployed and managed using these technologies. The project involves building a web application, containerizing it using Docker, and then orchestrating the deployment.
 
 
-> The project consists of deploying:
+> ### The project consists of deploying:
 
->> 1 .- NGINX server with TLSv1.2 or TLSv1.3
+> - 1 .- NGINX server with TLSv1.2 or TLSv1.3
 
->> 2 .- WordPress instance running with php‑fpm
+> - 2 .- WordPress instance running with php‑fpm
 
->> 3.- MariaDB database
+> - 3.- MariaDB database
 
->> 4 .- Two persistent volumes (database + WordPress files)
+> - 4 .- Two persistent volumes (database + WordPress files)
 
->> 5.- dedicated Docker network
+> - 5.- dedicated Docker network
 
->> 6.- Makefile that builds and orchestrates everything
+> - 6.- Makefile that builds and orchestrates everything
 
-## Instructions and requirements
+### Instructions and requirements
 
-> Prerequisites
->> A Linux virtual machine
+> #### Prerequisites:
+> - A Linux virtual machine
 
->> Docker & Docker Compose installed
+> - Docker & Docker Compose installed
 
->> A domain name pointing to your local IP: (gongarci.42.fr) my case.
+> - A domain name pointing to your local IP: (gongarci.42.fr) my case.
 
-> How to run the project
->> 1.-  Clone the repository:
->> git clone https://github.com/GGbass/Inception.git inception && cd inception
->> 2.-  Create the required directory structure:
+> #### How to run the project:
+> - 1.-  Clone the repository
+> - git clone https://github.com/GGbass/Inception.git inception && cd inception
+> - 2.-  Create the required directory structure and volumes on your host machine
+> - mkdir -p /home/gongarci/data/db
+> - mkdir -p /home/gongarci/data/wp
 
->> mkdir -p /home/gongarci/data/db
->> mkdir -p /home/gongarci/data/wp
+> - 3.- Add your secrets inside the secrets/ folder (ignored by git):
+> - secrets/
+> - ├── db_password.txt
+> - ├── db_root_password.txt
+> - └── credentials.txt
 
-> 3.- Add your secrets inside the secrets/ folder (ignored by git):
->> secrets/
->> ├── db_password.txt
->> ├── db_root_password.txt
->> └── credentials.txt
-
-> 4.-  Configure your .env file:
-
->> DOMAIN_NAME=gongarci.42.fr
->> MYSQL_USER=...
->> MYSQL_DATABASE=...
+> #### 4.-  Configure your .env file:
+> - DOMAIN_NAME=gongarci.42.fr
+> - MYSQL_USER=...
+> - MYSQL_DATABASE=...
 
 ### RUN it
 
