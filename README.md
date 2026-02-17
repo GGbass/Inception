@@ -1,5 +1,3 @@
-**
-
 ### This project has been created as part of the 42 curriculum by gongarci
 
 
@@ -11,9 +9,9 @@
 Inception is a project that focuses on containerization and orchestration using Docker and Kubernetes. The goal of this project is to create a multi-tier web application that can be deployed and managed using these technologies. The project involves building a web application, containerizing it using Docker, and then orchestrating the deployment.
 
 
-> ### The project consists of deploying:
+> *** ### The project consists of deploying:***
 
-> - 1 .- NGINX server with TLSv1.2 or TLSv1.3
+> *** - 1 .- NGINX server with TLSv1.2 or TLSv1.3 ***
 
 > - 2 .- WordPress instance running with php‑fpm
 
@@ -91,4 +89,4 @@ volume: /home/gongarci/data/wp:/var/www/html
 #### service MariaDB
 - MariaDB is used as the database management system for storing WordPress data.
 port: none (internal communication with WordPress : 3306)
-volume: /home/gongarci/data/db:/var/lib/mysql**
+volume: /home/gongarci/data/db:/var/lib/mysql
