@@ -1,6 +1,6 @@
+**
 
-
-# This project has been created as part of the 42 curriculum by gongarci
+### This project has been created as part of the 42 curriculum by gongarci
 
 
 # Inception
@@ -91,4 +91,4 @@ volume: /home/gongarci/data/wp:/var/www/html
 #### service MariaDB
 - MariaDB is used as the database management system for storing WordPress data.
 port: none (internal communication with WordPress : 3306)
-volume: /home/gongarci/data/db:/var/lib/mysql
+volume: /home/gongarci/data/db:/var/lib/mysql**
