@@ -84,3 +84,37 @@ The stack is composed of:
 - MariaDB is used as the database management system for storing WordPress data.
 	- port: none (internal communication with WordPress : 3306)
 	- volume: /home/gongarci/data/db:/var/lib/mysql
+
+### **Comparisons tables**
+
+#### **Virtual Machines vs Docker Containers**
+
+| Category       | Virtual Machines (VMs)                                                                 | Docker Containers                                                                                 |
+|----------------|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| **Resource Usage** | VMs require more resources as they run a full operating system.                        | Containers share the host OS kernel, making them lightweight and efficient.                       |
+| **Startup Time**   | VMs can take minutes to boot up.                                                       | Containers typically start in seconds.                                                             |
+| **Isolation**      | VMs provide strong isolation with separate OS instances.                               | Containers provide process‑level isolation, lighter but slightly less secure.                      |
+| **Portability**    | VMs are less portable due to size and hypervisor dependencies.                         | Containers are highly portable and run anywhere Docker is available.                               |
+| **Use Cases**      | Ideal for running multiple different OSes on the same hardware.                        | Ideal for microservices, CI/CD pipelines, development, and scalable deployments.                  |
+
+
+#### **Secrets vs Environment Variables**
+
+| Category            | Environment Variables                                                             | Docker Secrets                                                                                   |
+|---------------------|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| **Security**            | Visible inside the container environment; not ideal for sensitive data.           | Stored as files in `/run/secrets`, not exposed in env; designed for sensitive information.       |
+| **Storage**             | Typically stored in `.env` files.                                                 | Stored in separate files and **ignored by Git**.                                                 |
+| **Use Case**            | Good for non‑sensitive configuration (domain, usernames, ports…).                 | Required for passwords, API keys, database credentials.                                          |
+| **Management**          | Easy to modify and reload.                                                        | Requires Docker Compose configuration but provides stronger security.                            |
+| **Risk**                | Can accidentally leak into logs or images.                                        | Much harder to leak; never baked into images.                                                    |
+
+
+#### **Docker Network vs Host Network**
+
+| Category        | Docker Network                                                                      | Host Network                                                                 |
+|-----------------|--------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| **Isolation**       | Containers communicate through a private virtual network.                            | Containers share the host’s network stack directly.                           |
+| **Security**        | More secure; services are isolated from the host.                                    | Less secure; services are exposed directly to the host network.               |
+| **Flexibility**     | Allows custom bridges, subnets, and internal‑only communication.                     | No internal isolation; everything is on the host network.                     |
+| **Use in Project**  | **Required** — the subject forbids using `network: host`.                            | **Forbidden** by the subject.                                                 |
+| **Port Mapping**    | Ports must be explicitly published (e.g., `443:443`).                                | No port mapping needed; container uses host ports directly.                   |
