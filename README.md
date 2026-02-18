@@ -73,14 +73,14 @@ The stack is composed of:
 
 #### service NGINX
 - NGINX is used as a reverse proxy to handle incoming HTTP/HTTPS requests and route
-port: 443
-volume: none 
+	- port: 443
+	- volume: none 
 
 #### service WordPress
 - WordPress is used as the content management system (CMS) for the web application.
-port: none (internal communication with NGINX : 9000)
-volume: /home/gongarci/data/wp:/var/www/html
+	- port: none (internal communication with NGINX : 9000)
+	- volume: /home/gongarci/data/wp:/var/www/html
 #### service MariaDB
 - MariaDB is used as the database management system for storing WordPress data.
-port: none (internal communication with WordPress : 3306)
-volume: /home/gongarci/data/db:/var/lib/mysql
+	- port: none (internal communication with WordPress : 3306)
+	- volume: /home/gongarci/data/db:/var/lib/mysql
