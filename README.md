@@ -12,11 +12,11 @@ Inception is a project that focuses on containerization and orchestration using 
  ### The project consists of deploying:
 
 > - **1**. NGINX server with TLSv1.2 or TLSv1.3
-> - 2. WordPress instance running with php‑fpm
-> - 3. MariaDB database
-> - 4. Two persistent volumes (database + WordPress files)
-> - 5. dedicated Docker network
-> - 6. Makefile that builds and orchestrates everything
+> - **2**. WordPress instance running with php‑fpm
+> - **3**. MariaDB database
+> - **4**. Two persistent volumes (database + WordPress files)
+> - **5**. dedicated Docker network
+> - **6**. Makefile that builds and orchestrates everything
 
 
 ### Instructions and requirements
