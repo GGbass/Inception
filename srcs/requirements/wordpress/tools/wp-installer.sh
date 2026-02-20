@@ -35,7 +35,9 @@ DB_HOST="${WORDPRESS_DB_HOST:-mariadb:3306}"
 
 WP_DB_PASSWORD="$(read_secret /run/secrets/wp_db_password "${WP_DB_PASSWORD:-${MYSQL_PASSWORD:-}}")"
 ROOT_DB_PASSWORD="$(read_secret /run/secrets/db_root_password "${MYSQL_ROOT_PASSWORD:-}")"
+WP_ADMIN_USER="${WORDPRESS_ADMIN_USER:-gongarci42}"
 WP_ADMIN_PASSWORD="$(read_secret /run/secrets/wp_admin_password "${WP_ADMIN_PASSWORD:-}")"
+
 
 cd /var/www/html
 
