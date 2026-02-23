@@ -39,6 +39,16 @@ services:
       env_file:
         - .env
 
+    adminer:
+      build: ./bonus/adminer/.
+      container_name: adminer
+      restart: always
+      networks:
+        - inception
+      ports:
+        - "8080:8080"
+
+
 volumes:
   mariadb_data:
     driver: local

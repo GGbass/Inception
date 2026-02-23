@@ -208,3 +208,44 @@ networks:
 - **4. Two persistent volumes (database + WordPress files)**
 - **5. Dedicated Docker network**
 - **6. Makefile that builds and orchestrates everything**
+
+
+
+
+#### ADMINER (optional bonus)
+
+What is Adminer's functionality?
+
+Adminer is a lightweight database management tool (similar to phpMyAdmin). It allows you to:
+
+1. Browse database tables - View all tables in your WordPress database
+2. Execute SQL queries - Run custom SQL commands directly
+3. Manage data - Insert, update, delete records in your database tables
+4. View structure - See table schemas, indexes, foreign keys
+5. Import/Export - Backup or restore your database
+6. User management - Create/modify database users and permissions
+7. Debug WordPress - Check what's stored in the database (posts, users, options, etc.)
+
+It's particularly useful for debugging WordPress issues, viewing what data is stored, or performing database maintenance tasks without needing command-line access to MySQL.
+
+
+
+##### Adminer Login Credentials
+
+Access Adminer at: http://login.42.fr:8080  **or the port you've mapped in your docker-compose.yml**
+
+- Use these credentials to connect to your MariaDB database:
+```
+•  System: MySQL (or leave as default)
+•  Server: mariadb (the container name)
+•  Username: wp_user 
+•  Password: secure_wp_pass_2024
+•  Database: wordpress
+```
+
+```
+Or to connect as root:
+•  Username: root
+•  Password: secure_root_pass_2024
+•  Database: (leave empty or select wordpress)
+```

@@ -1,0 +1,24 @@
+FROM alpine:3.19
+
+RUN apk update && apk add --no-cache \
+	php82 \
+	php82-mysqli \
+	php82-pdo_mysql \
+	php82-session \
+	php82-apache2 \
+	apache2 \
+	wget
+
+RUN wget -O /var/www/localhost/htdocs/index.php https://www.adminer.org/latest.php && \
+	rm -f /var/www/localhost/htdocs/index.html && \
+	chown -R apache:apache /var/www/localhost/htdocs/
+
+RUN sed -i 's/Listen 80/Listen 8080/' /etc/apache2/httpd.conf && \
+	sed -i 's/#LoadModule rewrite_module/LoadModule rewrite_module/' /etc/apache2/httpd.conf && \
+	sed -i 's/AllowOverride None/AllowOverride All/' /etc/apache2/httpd.conf
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s CMD wget -q --spider http://localhost:8080/ || exit 1
+
+CMD ["httpd", "-D", "FOREGROUND"]

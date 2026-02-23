@@ -1,8 +1,6 @@
 #current OS from the launcher machine
 FROM alpine:3.19
 
-#instalation
-
 RUN apk update && apk add --no-cache nginx openssl bash
 
 RUN mkdir -p /var/www/static /etc/nginx/ssl
@@ -18,8 +16,7 @@ RUN chmod +x /tmp/make-ssl.sh && /tmp/make-ssl.sh && rm /tmp/make-ssl.sh
 #     -subj "/C=FR/ST=IDF/L=Paris/O=42/CN=gongarci.42.fr"
 
 COPY ./config/default.conf /etc/nginx/http.d/.
-COPY ./web/index.html /var/www/html/index.html
-COPY ./web/index.php /var/www/html/index.php
+COPY ./web/index.html /var/www/static/index.html
 
 EXPOSE 443
 
