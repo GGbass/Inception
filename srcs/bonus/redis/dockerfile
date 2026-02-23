@@ -1,0 +1,19 @@
+FROM alpine:3.19
+
+# install php-fpm and required extensions
+
+RUN apk update && apk add --no-cache \
+	redis \
+	&& rm -rf /var/cache/apk/*
+#create a directory for redis data
+RUN mkdir -p /var/lib/redis && chown redis:redis /var/lib/redis
+
+
+#6379 is the default port for redis
+EXPOSE 6379
+
+# Run Redis server
+# --protected-mode no allows connections from other containers
+# --bind 0.0.0.0 listens on all interfaces
+
+ENTRYPOINT ["redis-server", "--protected-mode", "no", "--bind", "0.0.0.0"]

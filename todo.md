@@ -134,3 +134,18 @@ Check logs: docker logs <service> and docker-compose logs -f are your friends.
 Permissions: When sharing WP volume with FTP, ensure UID/GID alignment between containers (or use chown in entrypoint scripts).
 
 Network: Keep everything on your inception network; do not use host networking.
+
+
+### redis
+
+[ ] Add redis service to docker-compose.yml.
+
+[ ] Create srcs/requirements/redis/Dockerfile.
+
+[ ] Install php-redis in WordPress Dockerfile and rebuild.
+
+[ ] Add WP_REDIS_HOST=redis to .env.
+
+[ ] Install/enable Redis Object Cache plugin or drop‑in. 
+
+[ ] Verify connection and measure DB query reduction. 

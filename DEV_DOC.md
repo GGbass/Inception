@@ -249,3 +249,23 @@ Or to connect as root:
 •  Password: secure_root_pass_2024
 •  Database: (leave empty or select wordpress)
 ```
+#### Redis Cache
+
+What is Redis Cache?
+Redis is an in-memory data structure store that can be used as a caching layer for WordPress. It helps improve performance by storing frequently accessed data (like database query results) in memory, reducing the load on the database and speeding up page load times.
+
+##### How check redis is working?
+```
+- 1.- docker ps -a  **container is up and running**
+
+- 2.- Test Redis connection from WordPress container:
+  - docker exec wp-php redis-cli -h redis -p 6379 ping // should return PONG
+
+- 3.- Check Redis keys (wordpress should create cache entries):
+  - docker exec redis redis-cli KEYS '*' // should show keys like "wp_cache:..." if caching is working
+- 4.- Monitor Redis in real-time
+  - docker exec redis redis-cli MONITOR // should show commands being executed as WordPress interacts with Redis
+
+- 5.- Wordpress Admin Dashboard
+  - Navigate to your WordPress admin panel at https://gongarci.42.fr/wp-admin and look for the Redis Cache plugin in the plugins section. It should show connection status.
+```

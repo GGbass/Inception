@@ -92,6 +92,19 @@ if ! php "$WP_CLI" core is-installed --allow-root >/dev/null 2>&1; then
   echo "WP admin created: $ADMIN_USER"
 fi
 
+# Configure Redis cache
+if php "$WP_CLI" plugin is-installed redis-cache --allow-root 2>/dev/null; then
+  echo "Redis Cache plugin already installed"
+else
+  echo "Installing Redis Cache plugin..."
+  php "$WP_CLI" plugin install redis-cache --activate --allow-root
+fi
+
+# Set Redis configuration in wp-config.php
+php "$WP_CLI" config set WP_REDIS_HOST "${WP_REDIS_HOST:-redis}" --type=constant --allow-root
+php "$WP_CLI" config set WP_REDIS_PORT "${WP_REDIS_PORT:-6379}" --type=constant --raw --allow-root
+php "$WP_CLI" config set WP_CACHE true --type=constant --raw --allow-root
+
 # Create application WP user (this is a WordPress user, not a DB user)
 if ! php "$WP_CLI" user get wp_user --allow-root >/dev/null 2>&1; then
   php "$WP_CLI" user create wp_user "${WP_USER_EMAIL:-wp_user@${DOMAIN_NAME:-example.com}}" \

@@ -23,6 +23,7 @@ services:
         - inception
       depends_on:
         - mariadb
+        - redis
       env_file:
         - .env
 
@@ -48,6 +49,17 @@ services:
       ports:
         - "8080:8080"
 
+
+    redis:
+      build: ./bonus/redis/.
+      container_name: redis
+      restart: on-failure
+      env_file:
+        - .env
+      networks:
+        - inception
+      ports:
+        - "6379:6379"
 
 volumes:
   mariadb_data:

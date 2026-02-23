@@ -16,6 +16,7 @@ RUN apk update && apk add --no-cache \
     php82-gd \
     php82-pdo_mysql \
     php82-pdo \
+    php82-redis \
     curl \
     bash
 
