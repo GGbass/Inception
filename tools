@@ -20,10 +20,10 @@
 - docker exec -it <container_id> /bin/bash // to access the bash of a running container
 
  -----------Test HTTP ----------
-- curl -v http://127.0.0.1
+- curl -v http://127.0.0.1  or curl -v http://localhost or curl -v http://gongarci.42.fr
 
  --------Test HTTPS (ignore cert warnings) ------------
-curl -k -v https://127.0.0.1
+curl -k -v https://127.0.0.1 or curl -k -v https://localhost or curl -k -v https://gongarci.42.fr
 
 
 ------- Docker image ------
