@@ -41,3 +41,57 @@ docker stop $(docker ps -q)
 
 # Eliminar todos los contenedores parados
 docker container prune
+
+
+
+# check database user as root
+
+docker-compose -f srcs/docker-compose.yml exec mariadb mysql -u root -p"secure_root_pass_2024" wordpress -e "SELECT user_login, user_email FROM wp_users;"
+
+# check redis on case of redis container is up but not active
+
+
+1. Test Redis directly:
+
+docker-compose -f srcs/docker-compose.yml exec redis redis-cli ping
+// should return PONG if redis is working
+
+2. Check Redis memory usage:
+docker-compose -f srcs/docker-compose.yml exec redis redis-cli info memory
+// should show memory usage stats from files and confirm it's active
+
+3. Check if WordPress is connected to Redis:
+docker-compose -f srcs/docker-compose.yml exec wp-php php -r "echo phpredis_version();"
+// should return the version of phpredis if it's properly connected
+// if doesnt return anything, it means WP is not connected to Redis, check your wp-config.php and plugin settings.
+
+4. Install Redis Cache plugin in WordPress:
+
+docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin list --allow-root
+
+Look for redis-cache in the list.
+If it's not there, install it:
+docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin install redis-cache --activate --allow-root
+Then check the plugin status:
+
+5. Enable Redis object cache:
+
+after install it, enable it with:
+docker-compose -f srcs/docker-compose.yml exec wp-php wp redis enable --allow-root
+Then check the status again:
+
+6. Verify WordPress is using Redis:
+
+docker-compose -f srcs/docker-compose.yml exec wp-php wp redis status --allow-root
+// should show that Redis is connected and working as object cache
+
+# redis keys 
+docker-compose -f srcs/docker-compose.yml exec redis redis-cli DBSIZE
+
+if 0 is shown than it menas no keys are store in redis, check your WP config and plugin settings to ensure it's properly connected and caching data.
+
+
+docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin list --allow-root
+
+active
+docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin install redis-cache --activate --allow-root

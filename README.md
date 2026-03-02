@@ -32,17 +32,16 @@ Inception is a project that focuses on containerization and orchestration using 
 > - **1. Create the required directory structure and volumes on your host machine**
 > 	- mkdir -p /home/gongarci/data/db
 > 	- mkdir -p /home/gongarci/data/wp
-> - **2. Add your secrets inside the secrets/ folder (ignored by git):**
-> 	- secrets/
-> 	- ├── db_password.txt  -> contains the password for the database user
-> 	- ├── db_root_password.txt -> contains the root password for the database
-> 	- └── credentials.txt -> contains the username and database name for WordPress (format: username:database_name)
-> - **3. Configure your .env file:**
+> - **2. Configure your .env file:**
 > 	- DOMAIN_NAME=gongarci.42.fr
 > 	- MYSQL_USER=... -> the username for the database user
 > 	- MYSQL_DATABASE=... -> the name of the database to be created for WordPress
+> 	- WORDPRESS_ADMIN_USER=... -> the WordPress admin username
 > 	- MYSQL_PASSWORD=... -> the password for the database user
 > 	- MYSQL_ROOT_PASSWORD=... -> the root password for the database
+> 	- WP_ADMIN_PASSWORD=... -> the WordPress admin password
+> 	- SFTP_USER=... -> the SFTP username
+> 	- SFTP_PASSWORD=... -> the SFTP password
 > - **4. Clone && run the repository**
 > 	- git clone https://github.com/GGbass/Inception.git inception && cd inception && make
 
@@ -62,6 +61,7 @@ Inception is a project that focuses on containerization and orchestration using 
 Website: https://gongarci.42.fr
 
 WordPress admin panel: https://gongarci.42.fr/wp-admin
+SFTP: sftp -P 2222 <user>@<host>
 
 ####  Project Description & Technical Choices
 

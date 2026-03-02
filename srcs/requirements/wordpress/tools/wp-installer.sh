@@ -1,11 +1,11 @@
 #!/bin/sh
 set -e
 
-# Wait for MariaDB to be ready (uses mysqladmin from php container or mysql-client)
+# Wait for MariaDB to be ready
 wait_for_db() {
-  echo "Waiting for database at ${WORDPRESS_DB_HOST:-mariadb:3306}..."
+  echo "Waiting for database at mariadb:3306..."
   tries=0
-  while ! mysqladmin ping -h "${DB_HOST_ONLY:-mariadb}" --silent >/dev/null 2>&1; do
+  while ! mysqladmin ping -h mariadb --silent >/dev/null 2>&1; do
     tries=$((tries+1))
     if [ "$tries" -ge 30 ]; then
       echo "Database did not become ready in time" >&2
@@ -16,100 +16,99 @@ wait_for_db() {
   echo "Database is ready."
 }
 
-# Read secrets (use /run/secrets if available, fallback to env)
-read_secret() {
-  file="$1"
-  fallback="$2"
-  if [ -f "$file" ]; then
-    tr -d '\r\n' < "$file"
-  else
-    printf '%s' "$fallback"
-  fi
-}
-
-# Set variables (do not hardcode passwords here)
-DB_NAME="${MYSQL_DATABASE:-wordpress}"
-DB_USER="${WORDPRESS_DB_USER:-wp_user}"
-DB_HOST_ONLY="${WORDPRESS_DB_HOST%%:*:-mariadb}"
-DB_HOST="${WORDPRESS_DB_HOST:-mariadb:3306}"
-
-WP_DB_PASSWORD="$(read_secret /run/secrets/wp_db_password "${WP_DB_PASSWORD:-${MYSQL_PASSWORD:-}}")"
-ROOT_DB_PASSWORD="$(read_secret /run/secrets/db_root_password "${MYSQL_ROOT_PASSWORD:-}")"
-WP_ADMIN_USER="${WORDPRESS_ADMIN_USER:-gongarci42}"
-WP_ADMIN_PASSWORD="$(read_secret /run/secrets/wp_admin_password "${WP_ADMIN_PASSWORD:-}")"
-
-
 cd /var/www/html
 
-# WP-CLI installed at /usr/local/bin/wp
+# Database variables from .env
+DB_NAME="${MYSQL_DATABASE:-wordpress}"
+DB_USER="${MYSQL_USER:-wp_user}"
+DB_PASSWORD="${MYSQL_PASSWORD:-wp_pass}"
+DB_HOST="mariadb"
+
+# WordPress admin variables
+WP_ADMIN_USER="${WORDPRESS_ADMIN_USER:-goncarci42}"
+WP_ADMIN_PASSWORD="${WP_ADMIN_PASSWORD:-Gonzalo1636@}"
+DOMAIN_NAME="${DOMAIN_NAME:-gongarci.42.fr}"
+
 WP_CLI="/usr/local/bin/wp"
 
 # Wait for DB
 wait_for_db
 
-# Ensure WordPress core files exist before configuring
+# Download WordPress if not present
 if [ ! -f wp-includes/version.php ]; then
   echo "Downloading WordPress core..."
-  php "$WP_CLI" core download --allow-root
+  $WP_CLI core download --allow-root
 else
-  echo "WordPress core already present. Skipping download."
+  echo "WordPress core already present"
 fi
 
-# Create wp-config.php if missing, using secrets and env vars
+# Create wp-config.php if missing
 if [ ! -f wp-config.php ]; then
-  echo "Generating wp-config.php..."
-  php "$WP_CLI" config create \
+  echo "Creating wp-config.php..."
+  $WP_CLI config create \
     --dbname="$DB_NAME" \
     --dbuser="$DB_USER" \
-    --dbpass="$WP_DB_PASSWORD" \
+    --dbpass="$DB_PASSWORD" \
     --dbhost="$DB_HOST" \
     --skip-check \
     --allow-root
 fi
 
-# Ensure DB credentials inside wp-config.php always match env/secrets
-if [ -f wp-config.php ]; then
-  php "$WP_CLI" config set DB_NAME "$DB_NAME" --type=constant --allow-root
-  php "$WP_CLI" config set DB_USER "$DB_USER" --type=constant --allow-root
-  php "$WP_CLI" config set DB_PASSWORD "$WP_DB_PASSWORD" --type=constant --allow-root
-  php "$WP_CLI" config set DB_HOST "$DB_HOST" --type=constant --allow-root
-fi
-
-# If WordPress not installed, install it (use a non-admin DB username for the WP admin account)
-if ! php "$WP_CLI" core is-installed --allow-root >/dev/null 2>&1; then
+# Install WordPress if not already installed
+if ! $WP_CLI core is-installed --allow-root >/dev/null 2>&1; then
   echo "Installing WordPress..."
-  # Use a site admin username that does NOT contain 'admin' per project rules
-  ADMIN_USER="${WP_ADMIN_USER:-siteowner42}"
-  ADMIN_PASS="${WP_ADMIN_PASSWORD:-$(openssl rand -base64 16)}"
-  php "$WP_CLI" core install \
-    --url="${DOMAIN_NAME:-https://yourlogin.42.fr}" \
-    --title="Inception WordPress" \
-    --admin_user="$ADMIN_USER" \
-    --admin_password="$ADMIN_PASS" \
-    --admin_email="${WP_ADMIN_EMAIL:-admin@${DOMAIN_NAME:-example.com}}" \
+  $WP_CLI core install \
+    --url="https://$DOMAIN_NAME" \
+    --title="Inception" \
+    --admin_user="$WP_ADMIN_USER" \
+    --admin_password="$WP_ADMIN_PASSWORD" \
+    --admin_email="admin@$DOMAIN_NAME" \
     --skip-email \
     --allow-root
-  echo "WP admin created: $ADMIN_USER"
+  echo "WordPress installed. Admin user: $WP_ADMIN_USER"
 fi
 
-# Configure Redis cache
-if php "$WP_CLI" plugin is-installed redis-cache --allow-root 2>/dev/null; then
-  echo "Redis Cache plugin already installed"
-else
-  echo "Installing Redis Cache plugin..."
-  php "$WP_CLI" plugin install redis-cache --activate --allow-root
+# Set proper permissions for WordPress directories
+echo "Setting directory permissions..."
+find /var/www/html -type d -exec chmod 755 {} \;
+find /var/www/html -type f -exec chmod 644 {} \;
+chmod 755 /var/www/html
+chmod 755 /var/www/html/wp-content
+chmod 755 /var/www/html/wp-content/plugins
+chmod 755 /var/www/html/wp-content/themes
+chmod 755 /var/www/html/wp-content/uploads
+
+# Remove any existing invalid object-cache.php drop-in
+if [ -f /var/www/html/wp-content/object-cache.php ]; then
+  echo "Removing existing object-cache.php..."
+  rm -f /var/www/html/wp-content/object-cache.php
 fi
 
-# Set Redis configuration in wp-config.php
-php "$WP_CLI" config set WP_REDIS_HOST "${WP_REDIS_HOST:-redis}" --type=constant --allow-root
-php "$WP_CLI" config set WP_REDIS_PORT "${WP_REDIS_PORT:-6379}" --type=constant --raw --allow-root
-php "$WP_CLI" config set WP_CACHE true --type=constant --raw --allow-root
+# Install Redis Cache plugin
+echo "Installing Redis Cache plugin..."
+$WP_CLI plugin install redis-cache --allow-root 2>/dev/null || true
 
-# Create application WP user (this is a WordPress user, not a DB user)
-if ! php "$WP_CLI" user get wp_user --allow-root >/dev/null 2>&1; then
-  php "$WP_CLI" user create wp_user "${WP_USER_EMAIL:-wp_user@${DOMAIN_NAME:-example.com}}" \
-    --user_pass="$WP_DB_PASSWORD" --role=administrator --allow-root
-fi
+# Configure Redis constants in wp-config.php BEFORE activating
+echo "Configuring Redis constants..."
+$WP_CLI config set WP_REDIS_HOST "redis" --type=constant --allow-root
+$WP_CLI config set WP_REDIS_PORT 6379 --type=constant --raw --allow-root
+$WP_CLI config set WP_CACHE true --type=constant --raw --allow-root
+$WP_CLI config set WP_CACHE_KEY_SALT "$DOMAIN_NAME" --type=constant --allow-root
 
-# Finally exec php-fpm as PID 1 (adjust binary name to your image)
+# Activate the Redis Cache plugin
+echo "Activating Redis Cache plugin..."
+$WP_CLI plugin activate redis-cache --allow-root 2>/dev/null || true
+
+# Enable the drop-in using WP-CLI
+echo "Enabling Redis object cache..."
+$WP_CLI redis enable --allow-root 2>/dev/null || true
+
+# Allow direct filesystem access (WordPress will use this when SFTP not available)
+echo "Configuring direct filesystem access..."
+$WP_CLI config set FS_METHOD "direct" --type=constant --allow-root
+
+echo "Setting final ownership to www-data..."
+chown -R www-data:www-data /var/www/html
+echo "Setup complete"
+echo "Starting PHP-FPM..."
 exec php-fpm82 -F

@@ -4,6 +4,8 @@ set -e
 
 mkdir -p /var/lib/mysql /run/mysqld
 chown -R mysql:mysql /var/lib/mysql /run/mysqld
+DB_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-}"
+DB_PASSWORD="${MYSQL_PASSWORD:-}"
 
 FIRST_RUN=false
 if [ ! -d "/var/lib/mysql/mysql" ]; then
@@ -25,9 +27,9 @@ done
 if [ "$FIRST_RUN" = true ]; then
     echo "Running initial database setup..."
     mysql -u root <<EOF
-ALTER USER 'root'@'localhost' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}';
+ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}';
 CREATE DATABASE IF NOT EXISTS ${MYSQL_DATABASE};
-CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${MYSQL_PASSWORD}';
+CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD}';
 GRANT ALL PRIVILEGES ON ${MYSQL_DATABASE}.* TO '${MYSQL_USER}'@'%';
 FLUSH PRIVILEGES;
 EOF

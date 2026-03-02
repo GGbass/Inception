@@ -23,6 +23,10 @@ RUN apk update && apk add --no-cache \
 
 RUN apk add --no-cache mariadb-client
 
+# Create www-data user/group so PHP-FPM can run as www-data
+RUN addgroup -S www-data 2>/dev/null || true && \
+    adduser -S -D -H -G www-data www-data 2>/dev/null || true
+
 RUN curl -O https://wordpress.org/latest.tar.gz && \
     tar -xzf latest.tar.gz && \
     mkdir -p /var/www && \
@@ -34,19 +38,10 @@ RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli
     chmod +x wp-cli.phar && \
     mv wp-cli.phar /usr/local/bin/wp
 
-# Add mysql-client for database connectivity checks
-# RUN apk add --no-cache mariadb-client
-
-# RUN apk add --no-cache tini
-
 COPY ./www.conf /etc/php82/php-fpm.d/www.conf
 COPY ./tools/wp-installer.sh /tools/wp-installer.sh
 RUN chmod +x /tools/wp-installer.sh
 
 EXPOSE 9000
-
-#ENTRYPOINT ["/sbin/tini", "--"]
-
-# CMD ["php-fpm82", "-F"]
 
 CMD ["/tools/wp-installer.sh"]

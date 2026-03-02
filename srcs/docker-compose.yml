@@ -61,6 +61,19 @@ services:
       ports:
         - "6379:6379"
 
+    ftp:
+      build: ./bonus/ftp/.
+      volumes:
+        - wordpress_data:/var/www/html:rw
+      container_name: ftp
+      restart: on-failure
+      env_file:
+        - .env
+      networks:
+        - inception
+      ports:
+        - "2222:22" #SFTP over SSH
+
 volumes:
   mariadb_data:
     driver: local

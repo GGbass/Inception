@@ -198,7 +198,7 @@ The subject states:
 Your docker-compose.yml defines a network such as:
 networks:
   inception:
-    driver: bridge
+    driver: bridge 
 
 
 ### 7. 🧩 Summary of the Stack
@@ -208,8 +208,6 @@ networks:
 - **4. Two persistent volumes (database + WordPress files)**
 - **5. Dedicated Docker network**
 - **6. Makefile that builds and orchestrates everything**
-
-
 
 
 #### ADMINER (optional bonus)
