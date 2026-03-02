@@ -74,6 +74,19 @@ services:
       ports:
         - "2222:22" #SFTP over SSH
 
+
+    portainer:
+      build: ./bonus/portainer/.
+      container_name: portainer
+      restart: on-failure
+      networks:
+        - inception
+      ports:
+        - "9000:9000"
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - portainer_data:/data
+
 volumes:
   mariadb_data:
     driver: local
@@ -87,6 +100,13 @@ volumes:
     driver_opts:
       type: none
       device: /home/gongarci/data/wordpress
+      o: bind
+
+  portainer_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: /home/gongarci/data/portainer
       o: bind
 
 networks:

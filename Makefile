@@ -10,7 +10,12 @@
 #                                                                              #
 # **************************************************************************** #
 
-all: build up
+all: setup build up
+
+setup:
+	mkdir -p /home/gongarci/data/mariadb
+	mkdir -p /home/gongarci/data/wordpress
+	mkdir -p /home/gongarci/data/portainer
 
 build: 
 	docker-compose -f srcs/docker-compose.yml build --no-cache
@@ -61,4 +66,4 @@ git:
 		echo "No changes to commit." ; \
 	fi'
 
-.PHONY: all down git clean re
+.PHONY: all setup down git clean re
