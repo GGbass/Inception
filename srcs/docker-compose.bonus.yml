@@ -59,7 +59,7 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ${HOME}/data/portainer
+      device: /home/gongarci/data/portainer
       o: bind
 
 networks:

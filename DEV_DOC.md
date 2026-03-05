@@ -237,14 +237,14 @@ Access Adminer at: http://login.42.fr:8080  **or the port you've mapped in your 
 •  System: MySQL (or leave as default)
 •  Server: mariadb (the container name)
 •  Username: wp_user 
-•  Password: secure_wp_pass_2024
+•  Password: secure_gonzo1636
 •  Database: wordpress
 ```
 
 ```
 Or to connect as root:
 •  Username: root
-•  Password: secure_root_pass_2024
+•  Password: secure_root_gonzalo1636
 •  Database: (leave empty or select wordpress)
 ```
 #### Redis Cache

@@ -10,19 +10,19 @@
 #                                                                              #
 # **************************************************************************** #
 
-COMPOSE			= docker-compose -f srcs/docker-compose.yml
-COMPOSE_BONUS	= docker-compose -f srcs/docker-compose.yml -f srcs/docker-compose.bonus.yml
+COMPOSE			= docker compose -f srcs/docker-compose.yml
+COMPOSE_BONUS	= docker compose -f srcs/docker-compose.yml -f srcs/docker-compose.bonus.yml
 
 all: setup build up
 
 bonus: setup setup-bonus build-bonus up-bonus
 
 setup:
-	mkdir -p $(HOME)/data/mariadb
-	mkdir -p $(HOME)/data/wordpress
+	mkdir -p /home/gongarci/data/mariadb
+	mkdir -p /home/gongarci/data/wordpress
 
 setup-bonus:
-	mkdir -p $(HOME)/data/portainer
+	mkdir -p /home/gongarci/data/portainer
 
 build: 
 	$(COMPOSE) build --no-cache
@@ -44,6 +44,9 @@ downbonus:
 
 delnet:
 	docker network rm $$(docker network ls -q)
+#@docker network ls --filter type=custom -q | xargs -r docker network rm
+# to delete all networks even those mandatory needed for docker to work
+
 
 clean:
 	$(COMPOSE) down --rmi all --volume --remove-orphans
@@ -94,9 +97,9 @@ zombie: ## Check for non-Docker processes squatting on your ports
 #@sudo ss -tlnp | grep -E ':443|:80|:3306|:9000|:6379|:8080' || echo "none found"
 
 del_database:
-	rm -rf $(HOME)/data/mariadb/*
-	rm -rf $(HOME)/data/wordpress/*
-	rm -rf $(HOME)/data/portainer/*
+	rm -rf /home/gongarci/data/mariadb/*
+	rm -rf /home/gongarci/data/wordpress/*
+	rm -rf /home/gongarci/data/portainer/*
 
 git:
 	@/bin/bash -c 'read -p "Commit message: " msg; \
@@ -110,4 +113,4 @@ git:
 
 .PHONY: all bonus setup setup-bonus build build-bonus up up-bonus down downbonus \
         clean re rebonus logs logs-f logs-bonus git ports zombie delnet \
-        imgs rmvols vols conts status del_database        imgs rmvols vols conts status del_database delnet
+        imgs rmvols vols conts status del_database 

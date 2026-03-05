@@ -44,14 +44,14 @@ volumes:
     driver: local
     driver_opts:
       type: none
-      device: ${HOME}/data/mariadb
+      device: /home/gongarci/data/mariadb
       o: bind
 
   wordpress_data:
     driver: local
     driver_opts:
       type: none
-      device: ${HOME}/data/wordpress
+      device: /home/gongarci/data/wordpress
       o: bind
 
 networks:

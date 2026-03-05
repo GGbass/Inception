@@ -107,3 +107,23 @@ ports conventions:
 22		SSH
 3306	MySQL/MariaDB
 6379	Redis
+
+
+log in into database
+
+docker exec -it mariadb mariadb -u wp_user -psecure_gonzo1636 wordpress --skip-ssl
+
+root user
+
+docker exec -it mariadb mariadb -u root -psecure_root_gonzalo1636 --skip-ssl
+
+see all users from the database wordpress 
+docker exec -it mariadb mariadb -u root -psecure_root_gonzalo1636 --skip-ssl -e "SELECT user, host FROM mysql.user;"
+
+
+trying to access without a password:
+
+docker exec -it mariadb mariadb --skip-ssl 2>&1
+
+try as root
+docker exec -it mariadb mariadb -u root --skip-ssl 2>&1
