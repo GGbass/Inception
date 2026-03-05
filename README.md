@@ -30,9 +30,9 @@ Inception is a project that focuses on containerization and orchestration using 
 > #### **How to run the project:**
 
 > - **1. Create the required directory structure and volumes on your host machine**
-> 	- mkdir -p /home/gongarci/data/db
-> 	- mkdir -p /home/gongarci/data/wp
-> - **2. Configure your .env file:**
+> 	- mkdir -p /home/gongarci/data/db  # /home/42longin/data/db
+> 	- mkdir -p /home/gongarci/data/wp  # /home/42longin/data/wp
+> - **2. Configure your .env file inside srcs/:**
 > 	- DOMAIN_NAME=gongarci.42.fr
 > 	- MYSQL_USER=... -> the username for the database user
 > 	- MYSQL_DATABASE=... -> the name of the database to be created for WordPress
@@ -42,7 +42,7 @@ Inception is a project that focuses on containerization and orchestration using 
 > 	- WP_ADMIN_PASSWORD=... -> the WordPress admin password
 > 	- SFTP_USER=... -> the SFTP username
 > 	- SFTP_PASSWORD=... -> the SFTP password
-> - **4. Clone && run the repository**
+> - **3. Clone && run the repository**
 > 	- git clone https://github.com/GGbass/Inception.git inception && cd inception && make
 
 > #### **Makefile commands**
@@ -118,3 +118,59 @@ The stack is composed of:
 | **Flexibility**     | Allows custom bridges, subnets, and internal‑only communication.                     | No internal isolation; everything is on the host network.                     |
 | **Use in Project**  | **Required** — the subject forbids using `network: host`.                            | **Forbidden** by the subject.                                                 |
 | **Port Mapping**    | Ports must be explicitly published (e.g., `443:443`).                                | No port mapping needed; container uses host ports directly.                   |
+
+
+#### Useful commands
+
+1.- to get int into a container
+```bash
+docker exec -it <container_name> bash
+```
+2.- database access
+```bash
+docker exec -it <mariadb_container_name> mysql -u <MYSQL_USER> -p
+
+- check if the database is created:
+show databases;
+
+- check users:
+docker exec -it mariadb mariadb -u root -p -e "SELECT User, Host FROM mysql.user WHERE Host != 'localhost' OR User NOT IN ('root','mysql','mariadb.sys');"
+```
+3.- check if the WordPress files are in the volume
+```bash
+docker exec -it wordpress ls -l /var/www/html
+```
+4.- check if the database files are in the volume
+```bash
+docker exec -it mariadb ls -l /var/lib/mysql
+```
+5.- check if the NGINX configuration is correct
+```bash
+docker exec -it nginx nginx -t
+```
+6.- check if the NGINX server is running
+```bash
+docker exec -it nginx ps aux | grep nginx
+```
+7.- put down one service
+```bash
+docker compose -f srcs/docker-compose.yml down container_name
+```
+8.- delete one image
+```bash
+docker rmi image_name
+```
+9.- lunch one service
+```bash
+docker compose -f srcs/docker-compose.yml up -d container_name
+```
+10.- delete one volume
+```bash
+docker volume srcs_rm volume_name
+```
+
+11.- restart a container
+```bash
+docker-compose -f srcs/docker-compose.yml restart container_name
+```
+

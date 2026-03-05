@@ -1,0 +1,67 @@
+services:
+    # Override wordpress to add redis dependency
+    wordpress:
+      depends_on:
+        - mariadb
+        - redis
+
+    redis:
+      build: ./bonus/redis/.
+      container_name: redis
+      restart: on-failure
+      env_file:
+        - .env
+      networks:
+        - inception
+      ports:
+        - "6379:6379"
+
+    adminer:
+      build: ./bonus/adminer/.
+      container_name: adminer
+      restart: on-failure
+      networks:
+        - inception
+      ports:
+        - "8080:8080"
+
+    ftp:
+      build: ./bonus/ftp/.
+      container_name: ftp
+      restart: on-failure
+      volumes:
+        - wordpress_data:/var/www/html:rw
+      depends_on:
+        - wordpress
+      env_file:
+        - .env
+      networks:
+        - inception
+      ports:
+        - "2222:22"
+
+    portainer:
+      build: ./bonus/portainer/.
+      container_name: portainer
+      restart: on-failure
+      env_file:
+        - .env
+      networks:
+        - inception
+      ports:
+        - "9443:9443"
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+        - portainer_data:/data
+
+volumes:
+  portainer_data:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${HOME}/data/portainer
+      o: bind
+
+networks:
+  inception:
+    driver: bridge

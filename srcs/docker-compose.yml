@@ -7,7 +7,7 @@ services:
      ports:
          - "443:443"
      volumes:
-        - wordpress_data:/var/www/html:ro
+        - wordpress_data:/var/www/html
      depends_on:
         - wordpress
      networks:
@@ -15,7 +15,7 @@ services:
 
     wordpress:
       build: ./requirements/wordpress/.
-      container_name: wp-php
+      container_name: wordpress
       restart: on-failure
       volumes:
         - wordpress_data:/var/www/html
@@ -23,7 +23,6 @@ services:
         - inception
       depends_on:
         - mariadb
-        - redis
       env_file:
         - .env
 
@@ -40,75 +39,22 @@ services:
       env_file:
         - .env
 
-    adminer:
-      build: ./bonus/adminer/.
-      container_name: adminer
-      restart: always
-      networks:
-        - inception
-      ports:
-        - "8080:8080"
-
-
-    redis:
-      build: ./bonus/redis/.
-      container_name: redis
-      restart: on-failure
-      env_file:
-        - .env
-      networks:
-        - inception
-      ports:
-        - "6379:6379"
-
-    ftp:
-      build: ./bonus/ftp/.
-      volumes:
-        - wordpress_data:/var/www/html:rw
-      container_name: ftp
-      restart: on-failure
-      env_file:
-        - .env
-      networks:
-        - inception
-      ports:
-        - "2222:22" #SFTP over SSH
-
-
-    portainer:
-      build: ./bonus/portainer/.
-      container_name: portainer
-      restart: on-failure
-      networks:
-        - inception
-      ports:
-        - "9000:9000"
-      volumes:
-        - /var/run/docker.sock:/var/run/docker.sock
-        - portainer_data:/data
-
 volumes:
   mariadb_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/gongarci/data/mariadb
+      device: ${HOME}/data/mariadb
       o: bind
 
   wordpress_data:
     driver: local
     driver_opts:
       type: none
-      device: /home/gongarci/data/wordpress
-      o: bind
-
-  portainer_data:
-    driver: local
-    driver_opts:
-      type: none
-      device: /home/gongarci/data/portainer
+      device: ${HOME}/data/wordpress
       o: bind
 
 networks:
   inception:
     driver: bridge
+

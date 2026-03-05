@@ -4,8 +4,8 @@ set -e
 
 mkdir -p /var/lib/mysql /run/mysqld
 chown -R mysql:mysql /var/lib/mysql /run/mysqld
-DB_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-}"
-DB_PASSWORD="${MYSQL_PASSWORD:-}"
+DB_ROOT_PASSWORD="${MYSQL_ROOT_PASSWORD:-secure_root_pass_2024}"
+DB_PASSWORD="${MYSQL_PASSWORD:-secure_pass_2024}"
 
 FIRST_RUN=false
 if [ ! -d "/var/lib/mysql/mysql" ]; then
@@ -19,14 +19,14 @@ mysqld_safe &
 
 # Wait for MariaDB to be ready
 echo "Waiting for MariaDB to start..."
-while ! mysqladmin ping --silent 2>/dev/null; do
+while ! mysqladmin ping --silent --skip-ssl 2>/dev/null; do
     sleep 1
 done
 
 # Only run initial setup on first run
 if [ "$FIRST_RUN" = true ]; then
     echo "Running initial database setup..."
-    mysql -u root <<EOF
+    mysql -u root --skip-ssl <<EOF
 ALTER USER 'root'@'localhost' IDENTIFIED BY '${DB_ROOT_PASSWORD}';
 CREATE DATABASE IF NOT EXISTS ${MYSQL_DATABASE};
 CREATE USER IF NOT EXISTS '${MYSQL_USER}'@'%' IDENTIFIED BY '${DB_PASSWORD}';

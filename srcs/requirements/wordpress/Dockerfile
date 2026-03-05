@@ -1,4 +1,4 @@
-FROM alpine:3.19
+FROM alpine:3.22
 
 RUN apk update && apk add --no-cache \
     php82 \
@@ -19,9 +19,13 @@ RUN apk update && apk add --no-cache \
     php82-redis \
     php82-ctype \
     curl \
+    netcat-openbsd \
     bash
 
 RUN apk add --no-cache mariadb-client
+
+# Symlink php82 -> php so WP-CLI shebang (#!/usr/bin/env php) works
+RUN ln -sf /usr/bin/php82 /usr/local/bin/php
 
 # Create www-data user/group so PHP-FPM can run as www-data
 RUN addgroup -S www-data 2>/dev/null || true && \

@@ -18,6 +18,7 @@ bind-address = 0.0.0.0
 datadir = /var/lib/mysql
 
 skip-name-resolve
+skip_ssl
 
 
 # Galera-related settings

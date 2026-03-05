@@ -5,13 +5,13 @@ set -e
 wait_for_db() {
   echo "Waiting for database at mariadb:3306..."
   tries=0
-  while ! mysqladmin ping -h mariadb --silent >/dev/null 2>&1; do
+  while ! mysqladmin ping -h mariadb --silent --skip-ssl >/dev/null 2>&1; do
     tries=$((tries+1))
-    if [ "$tries" -ge 30 ]; then
+    if [ "$tries" -ge 60 ]; then
       echo "Database did not become ready in time" >&2
       exit 1
     fi
-    sleep 2
+    sleep 3
   done
   echo "Database is ready."
 }
@@ -33,6 +33,16 @@ WP_CLI="/usr/local/bin/wp"
 
 # Wait for DB
 wait_for_db
+
+# If Redis is not reachable, disable object cache BEFORE any WP-CLI command
+# that loads WordPress (object-cache.php drop-in would crash the boot)
+if ! nc -z redis 6379 >/dev/null 2>&1; then
+  echo "Redis not available — disabling object cache"
+  rm -f /var/www/html/wp-content/object-cache.php
+  if [ -f wp-config.php ]; then
+    $WP_CLI config set WP_CACHE false --type=constant --raw --allow-root 2>/dev/null || true
+  fi
+fi
 
 # Download WordPress if not present
 if [ ! -f wp-includes/version.php ]; then
@@ -90,10 +100,10 @@ $WP_CLI plugin install redis-cache --allow-root 2>/dev/null || true
 
 # Configure Redis constants in wp-config.php BEFORE activating
 echo "Configuring Redis constants..."
-$WP_CLI config set WP_REDIS_HOST "redis" --type=constant --allow-root
-$WP_CLI config set WP_REDIS_PORT 6379 --type=constant --raw --allow-root
-$WP_CLI config set WP_CACHE true --type=constant --raw --allow-root
-$WP_CLI config set WP_CACHE_KEY_SALT "$DOMAIN_NAME" --type=constant --allow-root
+$WP_CLI config set WP_REDIS_HOST "redis" --type=constant --allow-root 2>/dev/null || true
+$WP_CLI config set WP_REDIS_PORT 6379 --type=constant --raw --allow-root 2>/dev/null || true
+$WP_CLI config set WP_CACHE true --type=constant --raw --allow-root 2>/dev/null || true
+$WP_CLI config set WP_CACHE_KEY_SALT "$DOMAIN_NAME" --type=constant --allow-root 2>/dev/null || true
 
 # Activate the Redis Cache plugin
 echo "Activating Redis Cache plugin..."
@@ -105,7 +115,7 @@ $WP_CLI redis enable --allow-root 2>/dev/null || true
 
 # Allow direct filesystem access (WordPress will use this when SFTP not available)
 echo "Configuring direct filesystem access..."
-$WP_CLI config set FS_METHOD "direct" --type=constant --allow-root
+$WP_CLI config set FS_METHOD "direct" --type=constant --allow-root 2>/dev/null || true
 
 echo "Setting final ownership to www-data..."
 chown -R www-data:www-data /var/www/html

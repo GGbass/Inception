@@ -6,29 +6,50 @@
 #    By: gongarci <gongarci@student.42madrid.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/25 01:45:34 by gongarci          #+#    #+#              #
-#    Updated: 2026/02/23 15:12:05 by gongarci         ###   ########.fr        #
+#    Updated: 2026/03/04 21:00:53 by gongarci         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
+COMPOSE			= docker-compose -f srcs/docker-compose.yml
+COMPOSE_BONUS	= docker-compose -f srcs/docker-compose.yml -f srcs/docker-compose.bonus.yml
+
 all: setup build up
 
+bonus: setup setup-bonus build-bonus up-bonus
+
 setup:
-	mkdir -p /home/gongarci/data/mariadb
-	mkdir -p /home/gongarci/data/wordpress
-	mkdir -p /home/gongarci/data/portainer
+	mkdir -p $(HOME)/data/mariadb
+	mkdir -p $(HOME)/data/wordpress
+
+setup-bonus:
+	mkdir -p $(HOME)/data/portainer
 
 build: 
-	docker-compose -f srcs/docker-compose.yml build --no-cache
+	$(COMPOSE) build --no-cache
+
+build-bonus:
+	$(COMPOSE_BONUS) build --no-cache
 
 up:
-	docker-compose -f srcs/docker-compose.yml up -d
+	$(COMPOSE) up -d
+
+up-bonus:
+	$(COMPOSE_BONUS) up -d
 
 down:
-	docker-compose -f srcs/docker-compose.yml down
+	$(COMPOSE) down
 
-clean: down
-	docker rmi -f $$(docker images -q)
-	docker rm -f $$(docker ps -a -q)
+downbonus:
+	$(COMPOSE_BONUS) down
+
+delnet:
+	docker network rm $$(docker network ls -q)
+
+clean:
+	$(COMPOSE) down --rmi all --volume --remove-orphans
+
+cleanbonus:
+	$(COMPOSE_BONUS) down --rmi all --volumes --remove-orphans
 
 imgs:
 	@echo "--- Docker Images ---"
@@ -50,11 +71,32 @@ status: imgs conts
 
 re: down all
 
-logs:
-	docker-compose -f srcs/docker-compose.yml logs
+rebonus: downbonus bonus
 
-logs-f: #-f option to follow logs in real time
-	docker-compose -f srcs/docker-compose.yml logs -f
+logs:
+	$(COMPOSE) logs
+
+logs-f:
+	$(COMPOSE) logs -f
+
+logs-bonus:
+	$(COMPOSE_BONUS) logs -f
+
+ports: ## Show what process is holding each relevant port on the host
+	@echo "--- Ports in use (443, 80, 3306, 9000, 6379, 8080) ---"
+	@sudo ss -tlnp | grep -E ':443|:80|:3306|:9000|:6379|:8080' || echo "none found"
+
+zombie: ## Check for non-Docker processes squatting on your ports
+	@echo "--- Docker mapped ports ---"
+	@docker ps --format "table {{.Names}}\t{{.Ports}}"
+	@echo ""
+	@echo "--- Host OS listening ports ---"
+#@sudo ss -tlnp | grep -E ':443|:80|:3306|:9000|:6379|:8080' || echo "none found"
+
+del_database:
+	rm -rf $(HOME)/data/mariadb/*
+	rm -rf $(HOME)/data/wordpress/*
+	rm -rf $(HOME)/data/portainer/*
 
 git:
 	@/bin/bash -c 'read -p "Commit message: " msg; \
@@ -66,4 +108,6 @@ git:
 		echo "No changes to commit." ; \
 	fi'
 
-.PHONY: all setup down git clean re
+.PHONY: all bonus setup setup-bonus build build-bonus up up-bonus down downbonus \
+        clean re rebonus logs logs-f logs-bonus git ports zombie delnet \
+        imgs rmvols vols conts status del_database        imgs rmvols vols conts status del_database delnet

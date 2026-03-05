@@ -257,7 +257,7 @@ Redis is an in-memory data structure store that can be used as a caching layer f
 - 1.- docker ps -a  **container is up and running**
 
 - 2.- Test Redis connection from WordPress container:
-  - docker exec wp-php redis-cli -h redis -p 6379 ping // should return PONG
+  - docker exec wordpress redis-cli -h redis -p 6379 ping // should return PONG
 
 - 3.- Check Redis keys (wordpress should create cache entries):
   - docker exec redis redis-cli KEYS '*' // should show keys like "wp_cache:..." if caching is working

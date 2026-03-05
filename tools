@@ -61,28 +61,28 @@ docker-compose -f srcs/docker-compose.yml exec redis redis-cli info memory
 // should show memory usage stats from files and confirm it's active
 
 3. Check if WordPress is connected to Redis:
-docker-compose -f srcs/docker-compose.yml exec wp-php php -r "echo phpredis_version();"
+docker-compose -f srcs/docker-compose.yml exec wordpress php -r "echo phpredis_version();"
 // should return the version of phpredis if it's properly connected
 // if doesnt return anything, it means WP is not connected to Redis, check your wp-config.php and plugin settings.
 
 4. Install Redis Cache plugin in WordPress:
 
-docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin list --allow-root
+docker-compose -f srcs/docker-compose.yml exec wordpress wp plugin list --allow-root
 
 Look for redis-cache in the list.
 If it's not there, install it:
-docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin install redis-cache --activate --allow-root
+docker-compose -f srcs/docker-compose.yml exec wordpress wp plugin install redis-cache --activate --allow-root
 Then check the plugin status:
 
 5. Enable Redis object cache:
 
 after install it, enable it with:
-docker-compose -f srcs/docker-compose.yml exec wp-php wp redis enable --allow-root
+docker-compose -f srcs/docker-compose.yml exec wordpress wp redis enable --allow-root
 Then check the status again:
 
 6. Verify WordPress is using Redis:
 
-docker-compose -f srcs/docker-compose.yml exec wp-php wp redis status --allow-root
+docker-compose -f srcs/docker-compose.yml exec wordpress wp redis status --allow-root
 // should show that Redis is connected and working as object cache
 
 # redis keys 
@@ -91,7 +91,19 @@ docker-compose -f srcs/docker-compose.yml exec redis redis-cli DBSIZE
 if 0 is shown than it menas no keys are store in redis, check your WP config and plugin settings to ensure it's properly connected and caching data.
 
 
-docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin list --allow-root
+docker-compose -f srcs/docker-compose.yml exec wordpress wp plugin list --allow-root
 
 active
-docker-compose -f srcs/docker-compose.yml exec wp-php wp plugin install redis-cache --activate --allow-root
+docker-compose -f srcs/docker-compose.yml exec wordpress wp plugin install redis-cache --activate --allow-root
+
+
+check users created in mariaDB 
+
+docker exec mariadb mariadb -u root -p"$MYSQL_ROOT_PASSWORD" --skip-ssl -e "SELECT user, host FROM mysql.user;"
+
+ports conventions:
+80		HTTP
+443		HTTPS
+22		SSH
+3306	MySQL/MariaDB
+6379	Redis
